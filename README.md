@@ -28,3 +28,50 @@ The project is implemented in two stages:
 └── 📄 README.md # Project documentation
 
 
+---
+
+## ⚙️ Tech Stack
+- Python  
+- Pandas  
+- Jupyter Notebook  
+
+---
+
+## 🧠 Key Concepts Used
+- Data Cleaning & Preprocessing  
+- Entity Relationship Mapping  
+- Hierarchical Data Traversal  
+- Grouping & Aggregation  
+- Risk Detection Logic  
+
+---
+
+## 🔍 Approach
+
+### 🔹 Level 1 Analysis (Basic)
+- Group companies using **direct parent relationships**
+- Identify cases where:
+  > Same auditor is assigned to multiple companies within a group
+
+⚠️ Limitation:
+- Only handles **one-level hierarchy**
+- Can produce inaccurate grouping
+
+---
+
+### 🔹 Advanced Analysis (Ultimate Parent)
+- Implemented **recursive logic** to trace each company to its **ultimate parent**
+- Ensures all related entities are grouped correctly
+
+✔ Handles:
+- Multi-level ownership structures  
+- Deep hierarchies  
+- Circular dependency protection  
+
+---
+
+## 🚨 Risk Detection Logic
+
+```python
+risk = df.groupby(['group', 'auditor']).size().reset_index(name='count')
+risk = risk[risk['count'] > 1]
